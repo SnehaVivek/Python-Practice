@@ -5,6 +5,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+# Some basics for the graphs background:
+#sns.set_style("darkgrid")
+#sns.set_style("white")
+#sns.set_style("dark")
+#sns.set_style("ticks")
+
 # Dataset for the bar graphs
 subjects=['Maths','English','Science','Computers']
 marks=[89,90,67,99]
