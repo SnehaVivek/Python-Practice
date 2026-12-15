@@ -49,3 +49,115 @@ plt.plot(temperature_bangalore,humidity_bangalore,'bo')
 plt.xlabel('Temperature')
 plt.ylabel('Humidity')
 plt.show()
+
+# Dataset for sales
+data = {
+    "Month": [
+        "Jan", "Feb", "Mar", "Apr",
+        "May", "Jun", "Jul", "Aug",
+        "Sep", "Oct", "Nov", "Dec"
+    ],
+
+    "Sales": [
+        45000, 52000, 48000, 65000,
+        72000, 85000, 78000, 90000,
+        95000, 105000, 115000, 130000
+    ],
+
+    "Profit": [
+        8000, 10000, 9000, 12000,
+        15000, 18000, 16000, 20000,
+        22000, 25000, 28000, 35000
+    ],
+
+    "Marketing_Spend": [
+        5000, 7000, 6000, 9000,
+        10000, 12000, 11000, 14000,
+        15000, 17000, 19000, 22000
+    ],
+
+    "Customers": [
+        120, 140, 130, 180,
+        200, 230, 210, 250,
+        270, 300, 330, 380
+    ]
+}
+
+# Scatter chart for sales dataset
+df = pd.DataFrame(data)
+plt.scatter(
+    df["Sales"],
+    df["Profit"],
+    color="black",
+    s=100,
+    alpha=0.7,
+    marker="*",
+    edgecolors="black"
+)
+plt.show()
+
+# Bubble chart 
+data = {
+    "Month": [
+        "Jan", "Feb", "Mar", "Apr",
+        "May", "Jun", "Jul", "Aug",
+        "Sep", "Oct", "Nov", "Dec"
+    ],
+
+    "Sales": [
+        45000, 52000, 48000, 65000,
+        72000, 85000, 78000, 90000,
+        95000, 105000, 115000, 130000
+    ],
+
+    "Profit": [
+        8000, 10000, 9000, 12000,
+        15000, 18000, 16000, 20000,
+        22000, 25000, 28000, 35000
+    ],
+
+    "Marketing_Spend": [
+        5000, 7000, 6000, 9000,
+        10000, 12000, 11000, 14000,
+        15000, 17000, 19000, 22000
+    ],
+
+    "Customers": [
+        120, 140, 130, 180,
+        200, 230, 210, 250,
+        270, 300, 330, 380
+    ]
+}
+df = pd.DataFrame(data)
+plt.figure(figsize=(10, 6))
+scatter = plt.scatter(
+    df["Sales"],
+    df["Profit"],
+    s=df["Customers"] * 2,
+    c=df["Profit"],
+    cmap="viridis",
+    alpha=0.7
+)
+# Color bar side the graph
+plt.colorbar(scatter, label="Profit")
+
+# Modifing the title and  label
+plt.title(
+    "Marketing, Sales and Customer Analysis",
+    fontsize=18,
+    fontweight="bold",
+    color="darkblue",
+    loc="center",
+    pad=15
+)
+plt.xlabel(
+    "Marketing Spend",
+    fontsize=12,
+    fontweight="bold"
+)
+plt.ylabel(
+    "Sales",
+    fontsize=12,
+    fontweight="bold"
+)
+plt.show()

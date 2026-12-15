@@ -3,6 +3,7 @@
 # Import the libraries 
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 
 # Dataset for the bar graphs
 subjects=['Maths','English','Science','Computers']
@@ -54,3 +55,58 @@ plt.barh(subject_len+w,marks2,color='blue',height=0.4)   # For horizontal it wil
 plt.xlabel('Marks')
 plt.ylabel('Subjects')
 plt.show()
+
+# Dataset Sales 
+product_df = pd.DataFrame({
+    "Product": [
+        "Laptop", "Mobile", "Tablet",
+        "Headphone", "Monitor"
+    ],
+
+    "Sales": [
+        250000, 180000, 120000,
+        80000, 150000
+    ],
+
+    "Profit": [
+        50000, 35000, 25000,
+        15000, 30000
+    ],
+
+    "Target": [
+        230000, 200000, 100000,
+        90000, 140000
+    ]
+})
+
+# Bar chart for the sales dataset
+plt.bar(product_df['Product'],product_df['Sales'])
+plt.show()
+
+# Bar chart more polish
+plt.figure(figsize=(9, 5))
+plt.bar(
+    product_df["Product"],
+    product_df["Sales"],
+    color="skyblue",
+    edgecolor="black",
+    width=0.6,
+    alpha=0.8
+)
+plt.title("Product-wise Sales", fontsize=16)
+plt.xlabel("Product")
+plt.ylabel("Sales")
+plt.show()
+
+# Horizontal Graph
+sorted_df = product_df.sort_values("Sales")
+plt.barh(
+    sorted_df["Product"],
+    sorted_df["Sales"],
+    color="orange"
+)
+plt.title("Product Sales Ranking")
+plt.xlabel("Sales")
+plt.ylabel("Product")
+plt.show()
+
